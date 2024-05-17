@@ -14,9 +14,12 @@ pyqt学习笔记
 <br>2. [PyCharm的安装使用和卸载教程](https://zhuanlan.zhihu.com/p/638109041?utm_id=0)
 # 1. 问题集锦
 * ## pycharm相关问题
-1. 创建子文件后，py文件import同级目录下的文件，显示找不到module？
+1. **创建子文件后，py文件import同级目录下的文件，显示找不到module？**
 * 原因：pycharm不会将当前的文件目录加入到自己的source_path中
 * 解决办法：右击新加入的文件夹make driectory as —> sources root，将当前工作的文件夹加入到source_path中即可
+2. **pycharm虚拟环境打包exe，运行exe显示缺少module？**
+* 原因：没有用虚拟环境的pyinstaller
+* 解决办法：在当前文件夹下，安装pyinstaller。指令：pip install pyinstaller
 
 
 
