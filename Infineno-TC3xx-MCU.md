@@ -20,3 +20,20 @@ Infineno TC3xx系列MCU学习
 参考文档：[CAN通讯系列--AUTOSAR架构的CAN Interface7](https://zhuanlan.zhihu.com/p/268430023)
 ## 5. CAN FD配置？
 参考文档：[英飞凌TC3xx_MCMCAN(二)](https://blog.csdn.net/djkeyzx/article/details/130110911)
+
+# 3. SOTA
+
+## 1. UCB 
+### 1. UCB划分
+
+### 2. UCB操作
+* 擦除操作
+<br>A single UCB logical sector may be erased with one erase command triggered via Host Command Interpreter. Separate erase commands are required to erase multiple UCB logical sectors. 《手册6-12》
+> Host Command Sequence Interpreter 《手册6-24》
+> * The DMU executes command sequences on all PFLASH banks, DFLASH0 and DFLASH1 when DFLASH1 is not HSM exclusive.
+> * The Host command sequence interpreter decodes write accesses to the DFLASH0 address range in the memory map segment A.
+> * Any on chip bus master can perform command sequences via the Host Command Sequence Interpreter. 
+
+
+
+
