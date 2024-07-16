@@ -34,6 +34,35 @@ Infineno TC3xx系列MCU学习
 > * The Host command sequence interpreter decodes write accesses to the DFLASH0 address range in the memory map segment A.
 > * Any on chip bus master can perform command sequences via the Host Command Sequence Interpreter. 
 
+### 3. 相关寄存器
+*  SWAPCTRL(Address Map Control Register) 
+> Provides the capability for firmware to install the currently used address map.
+-- 只读寄存器，《手册9-72》
+
+![image](https://github.com/user-attachments/assets/f3d6307d-9c65-4b2c-b005-552cf5259383)
+
+<br>A single UCB logical sector may be erased with one erase command triggered via Host Command Interpreter. Separate erase commands are required to erase multiple UCB logical sectors. 《手册6-12》
+> Host Command Sequence Interpreter 《手册6-24》
+> * The DMU executes command sequences on all PFLASH banks, DFLASH0 and DFLASH1 when DFLASH1 is not HSM exclusive.
+> * The Host command sequence interpreter decodes write accesses to the DFLASH0 address range in the memory map segment A.
+> * Any on chip bus master can perform command sequences via the Host Command Sequence Interpreter. 
+
+## 2. DFlash操作 
+### 1. 擦除
+#### 1. 最小擦除单位 
+> 以logic sector为单位进行擦除
+* DFlash0_EEPROM：通过MCAL进行擦除，一次擦除2K/4K 《手册6-10》
+
+![image](https://github.com/user-attachments/assets/88868286-3fb0-49de-965b-96e5a0d0fb34)
+
+![image](https://github.com/user-attachments/assets/57a0273a-30c0-490a-821a-b5f2d9e07425)
+
+* DFlash0_UCB：通过Flash Command擦除，每次至少擦除512K 《手册6-11》
+![image](https://github.com/user-attachments/assets/832ef53e-c487-4766-95e0-05a7d2c05679)
+
+
+
+
 
 
 
