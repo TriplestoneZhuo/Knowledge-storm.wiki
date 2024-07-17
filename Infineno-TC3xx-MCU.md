@@ -35,9 +35,9 @@ Infineno TC3xx系列MCU学习
 > * Any on chip bus master can perform command sequences via the Host Command Sequence Interpreter. 
 
 ### 3. 相关寄存器
-*  SWAPCTRL(Address Map Control Register) 
+*  SWAPCTRL(Address Map Control Register)  -- 只读寄存器，《手册9-72》
 > Provides the capability for firmware to install the currently used address map.
--- 只读寄存器，《手册9-72》
+> * ADDRCFG：当前配置的映射地址，A分区/B分区
 
 ![image](https://github.com/user-attachments/assets/f3d6307d-9c65-4b2c-b005-552cf5259383)
 
