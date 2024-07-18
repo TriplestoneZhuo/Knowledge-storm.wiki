@@ -47,7 +47,7 @@ Infineno TC3xx系列MCU学习
 > * The Host command sequence interpreter decodes write accesses to the DFLASH0 address range in the memory map segment A.
 > * Any on chip bus master can perform command sequences via the Host Command Sequence Interpreter. 
 
-## 2. DFlash操作 
+## 2. Flash操作 
 ### 1. 擦除
 #### 1. 最小擦除单位 
 > 以logic sector为单位进行擦除
@@ -59,6 +59,24 @@ Infineno TC3xx系列MCU学习
 
 * DFlash0_UCB：通过Flash Command擦除，每次至少擦除512K 《手册6-11》
 ![image](https://github.com/user-attachments/assets/832ef53e-c487-4766-95e0-05a7d2c05679)
+
+#### 2. 参数 --《手册P312 - P315》 
+* PFlash 最大擦写次数
+
+| PFlash physical sector(N<sub>EP</sub>) | PFlash logical sector(N<sub>ERP</sub>) |
+| --- | --- |
+| 1000 | 16000 | 
+
+* UCB 最大擦写次数
+
+| per UCB | all UCBS |
+| --- | --- |
+| 100| 500 | 
+
+&nbsp;&nbsp;在耐久度Endurance范围内，UCB与PFlash数据保留时间Retention Time至少为20年。
+![image](https://github.com/user-attachments/assets/99a62c77-bbfa-4289-a70b-aa2dc0019e3e)
+
+
 
 
 
