@@ -35,6 +35,40 @@ Infineno TC3xx系列MCU学习
 > * Any on chip bus master can perform command sequences via the Host Command Sequence Interpreter. 
 
 ### 3. 相关寄存器
+
+*  MARKERLx(UCB_SWAP_ORIG_MARKERLx)  -- 《手册6-196》
+> Determines the system address map used by the current running application: Bmhd会根据该寄存器的值跳转A分区/B分区
+> * Swap：0x00000000表示擦除状态（不必关心），0x00000055表示映射A分区，0x000000AA表示映射B分区
+
+![image](https://github.com/user-attachments/assets/b8be2930-278d-4719-a97f-6f93a865ee14)
+![image](https://github.com/user-attachments/assets/3c9e912f-96a2-41d1-83c1-1458650b9b69)
+
+*  MARKERHx(UCB_SWAP_ORIG_MARKERHx)  -- 《手册6-197》
+> Holds the 32-bit system address of the corresponding MARKERLx.SWAP UCB_SWAP entry confirming its validity. 
+<br>For safety purposes this is checked by the startup software before the address map is installed. 
+<br>MARKERH寄存器保存MARKERL寄存器的地址，Bmhd通过加载MARKERH寄存器的值校验MARKERL是否有效。
+> * ADDR：0x00000000表示擦除状态（不必关心），0xxxxxxxxx表示MARKERL的地址。需要注意，地址无效或不为擦除状态时，SSW将陷入死循环，芯片锁死。
+
+![image](https://github.com/user-attachments/assets/db0bb109-fdce-402a-a4f6-99e786165e64)
+
+*  CONFIRMATIONLx(UCB_SWAP_ORIG_CONFIRMATIONLx)  -- 《手册6-197》
+> This holds the confirmation code of the address map configured in the previous SWAP MARKERL/H. 
+<br>A valid codeindicates that the above configuration of the address map can be installed by the startup software in the
+SCU_SWAPCTRL register.  
+<br>CONFIRMATIONL指示MARKERH/MARKERL的值是否可用，SSW通过判断CONFIRMATIONL的值从而加载映射地址配置至SCU_SWAPCTRL寄存器中。
+> * CODE：0x00000000表示erased擦除状态（不必关心），0x57B5327F表示comfirmed状态，指示映射地址配置有效。需要注意，CODE必须是erased或comfirmed，否则SSW将陷入死循环，芯片锁死。
+
+![image](https://github.com/user-attachments/assets/274f57fb-c883-4656-831b-2287dd8be7cc)
+
+*  CONFIRMATIONHx(UCB_SWAP_ORIG_CONFIRMATIONHx)  -- 《手册6-197》
+> Holds the 32-bit system address of the corresponding CONFIRMATIONLx.CODE UCB_SWAP entry confirming itsvalidity. 
+<br> This is checked by startup software before the MARKER regions are read.
+<br> The address map is installed only if this address matches the actual address of this location.
+<br> CONFIRMATIONH寄存器保存CONFIRMATIONL寄存器的地址，Bmhd通过加载CONFIRMATIONH寄存器的值校验CONFIRMATIONL是否有效。
+> * ADDR：0x00000000表示擦除状态（不必关心），0xxxxxxxxx表示CONFIRMATIONL的地址。需要注意，地址无效或不为擦除状态时，SSW将陷入死循环，芯片锁死。
+
+
+
 *  SWAPCTRL(Address Map Control Register)  -- 只读寄存器，《手册9-72》
 > Provides the capability for firmware to install the currently used address map.
 > * ADDRCFG：当前配置的映射地址，A分区/B分区
