@@ -113,7 +113,38 @@ SCU_SWAPCTRL register.
 &nbsp;&nbsp;在耐久度Endurance范围内，UCB与PFlash数据保留时间Retention Time至少为20年。
 ![image](https://github.com/user-attachments/assets/99a62c77-bbfa-4289-a70b-aa2dc0019e3e)
 
+## 3. 流程
+> 芯片手册1.5节 Software over the Air(SOTA)给出了Swap的第一次配置和升级切换的流程图，在实现时对某些具体细节的不清楚，导致锁死了几块板子。下面将针对具体细节做描述。
+ 
+### 1. Initial device configuration for SOTA（初始化配置）
+> 在具体实现时，忽略HSM的配置操作
 
+![image](https://github.com/user-attachments/assets/29dba6d0-8b4b-42a8-b1b8-3b4e36117b7b)
+
+* 通过MemTool工具将应用代码烧录至芯片bank A（pflash 0）中；
+&nbsp;&nbsp; > * bank A和bank B的代码使用一份链接文件即可，生成的hex文件可通过hexview软件修改地址
+
+***
+
+* 配置UCB_SWAP代码
+> * 仅需配置第一个swap entry，markerl0配置为0x00000055，markerH0配置为markerl的地址，confirmationl0配置为0x57B5327F，confirmationH0配置为confirmationl0的地址；其余的swap entry，pw部分均配成00000000即可。
+> * UCB_SWAP段中的confirmation一定需要配置成0x43211234或者0x57B5327F（开发阶段强烈建议配成0x43211234），如果orig和copy中confirmation不为这两个值，芯片将会锁死。
+> * UCB_SWAP段的所有寄存器属于用户配置寄存器，第一次配置时，可根据芯片手册创建结构体，从而构建全局变量，生成的hex文件单独通过Memtool烧录。
+
+* 配置UCB_OPT0代码
+> * 配置OTP0代码主要是配置SWAPEN这一位（看芯片手册疑惑，SWAPEN属于rh寄存器，为什么还要手动置位呢？试验证明，需要置这一位），将PROCONTP这个寄存器置为0x00030000即可。
+> * 仍需注意，UCB_OPT0段中的confirmation一定需要配置成0x43211234或者0x57B5327F（开发阶段强烈建议配成0x43211234）。
+> * UCB_OPT0段的所有寄存器属于用户配置寄存器，第一次配置时，可根据芯片手册创建结构体，从而构建全局变量，生成的hex文件单独通过Memtool烧录。我实际一起下载UCB_SWAP和UCB_OPT0，orig和copy均建议写入。
+
+### 2. Runtime SWAP configuration（升级时配置）
+
+![image](https://github.com/user-attachments/assets/4a4cff8c-76a2-48c8-ab19-fbdfd1fac95a)
+
+
+### 2. UCB操作
+* 擦除操作
+<br>A single UCB logical sector may be erased with one erase command triggered via Host Command Interpreter. Separate erase commands are required to erase multiple UCB logical sectors. 《手册6-12》
+> Host Command Sequence Interpreter 《手册6-24》
 
 
 
