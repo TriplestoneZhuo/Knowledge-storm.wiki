@@ -140,6 +140,11 @@ SCU_SWAPCTRL register.
 
 ![image](https://github.com/user-attachments/assets/4a4cff8c-76a2-48c8-ab19-fbdfd1fac95a)
 
+## 4. 难点
+> 记录一下板子锁死的几个操作
+* 第一次锁死：UCB_SWAP段全部擦除后，confirmation未写值，导致锁死；
+* 第二次锁死：代码逻辑问题，切换时将MARKEL寄存器写为FFFFFFFF，导致锁死；
+* 第三次锁死：代码逻辑问题，使用调试器观测，调试器无反应，遂点击复位，怀疑是ECC错误导致锁死；
 
 ### 2. UCB操作
 * 擦除操作
