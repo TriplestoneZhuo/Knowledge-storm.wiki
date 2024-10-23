@@ -38,3 +38,31 @@ GPS时间被设定为从1980年1月6日00:00:00（世界时，UTC）开始，这
 为了弥补这—缺陷，自1956年以来，便在[世界时UT]中引入了极移改正项Δλ和季节性改正ΔTS。
 
 UT0 进行极移改正后的世界时记为 UT1，在UT1 上进行地球自转周期性变化（如潮汐）改正后的世 界时记为UT2。
+
+# 2. Rtcm协议
+RTCM（Radio Technical Commission for Maritime Services）是一个非营利性组织，致力于制定和推广用于导航和定位的标准。RTCM协议最初用于海事服务，后来扩展到广泛的GNSS应用领域。RTCM协议的主要目的是提高GNSS数据的传输效率和定位精度。
+RTCM协议包括多个版本，每个版本都进行了功能和性能的改进。RTCM3.3是目前的最新版本，相较于之前的版本，RTCM3.3在数据格式、传输效率和兼容性方面进行了显著的优化。
+
+## 1. Rtcm数据帧结构
+> RTCM 数据以帧的形式进行传输。
+
+![image](https://github.com/user-attachments/assets/8b95886c-eda2-402e-b3a5-dd7d7497945c)
+
+## 2. 私有协议
+> 六分科技的GNSS模组支持私有协议和标准协议，私有协议的MessageID为999。
+
+![image](https://github.com/user-attachments/assets/d8f7793a-8f78-490c-a3b5-173c33ea29f5)
+
+* Receiver Status and Safety (RSS)
+![image](https://github.com/user-attachments/assets/70d189b7-2540-4950-ab8b-600b19a633dc)
+
+* Receiver PVT (PVT)
+![image](https://github.com/user-attachments/assets/bc985209-4461-4fcb-9934-d8d238716ec6)
+
+* Extended PVT (EPVT)
+![image](https://github.com/user-attachments/assets/a62e787e-98d6-42a3-a537-e61115e6c96f)
+
+* Auxiliary message (AUX)
+
+AUX消息中没有时间等能够表明连续性的数据
+![image](https://github.com/user-attachments/assets/4df868b2-c1f8-4288-b73a-45df7d650801)
