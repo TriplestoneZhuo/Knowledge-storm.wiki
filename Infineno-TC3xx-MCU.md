@@ -113,6 +113,25 @@ SCU_SWAPCTRL register.
 &nbsp;&nbsp;在耐久度Endurance范围内，UCB与PFlash数据保留时间Retention Time至少为20年。
 ![image](https://github.com/user-attachments/assets/99a62c77-bbfa-4289-a70b-aa2dc0019e3e)
 
+#### 3. 擦除命令
+使用DMU的命令序列实现擦除操作。
+
+* Erase Logical Sector Range
+• STAA50_H_, SA
+
+• STAA58_H_, xxnn_H_
+
+• STAAA8_H_，xx80_H_
+
+• STAAA8_H_，xx50_H_
+
+执行该命令时，必须满足以下条件：
+* **不能跨Physical sector执行擦除操作**
+* 单个命令擦除pflash的逻辑段范围需<=512K字节
+* 单个命令擦除Dflash的逻辑段范围需<=256K字节（Single Ended mode）
+* 单个命令擦除Dflash的逻辑段范围需<=512K字节（Complement Sensing mode）
+* 单个命令擦除UCB逻辑段数量为1
+
 ## 3. 流程
 > 芯片手册1.5节 Software over the Air(SOTA)给出了Swap的第一次配置和升级切换的流程图，在实现时对某些具体细节的不清楚，导致锁死了几块板子。下面将针对具体细节做描述。
  
